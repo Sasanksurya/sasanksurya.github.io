@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sasank Surya Thota — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --accent: #3b82f6;
+  --accent-glow: rgba(59,130,246,0.18);
+  --accent-soft: rgba(59,130,246,0.08);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="dark"] {
+  --bg: #080c12;
+  --bg2: #0e1420;
+  --bg3: #131928;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0f4ff;
+  --text-muted: #7a8aa8;
+  --text-dim: #3e4e6a;
+  --card-bg: rgba(14,20,32,0.7);
+  --nav-bg: rgba(8,12,18,0.85);
+}
+
+[data-theme="light"] {
+  --bg: #f4f7fd;
+  --bg2: #eaeffb;
+  --bg3: #dce4f5;
+  --border: rgba(0,0,0,0.08);
+  --text: #0d1526;
+  --text-muted: #4a5a7a;
+  --text-dim: #a0afc8;
+  --card-bg: rgba(255,255,255,0.8);
+  --nav-bg: rgba(244,247,253,0.9);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ===== GLOW ORBS ===== */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+}
+.orb-1 { width: 700px; height: 700px; background: var(--accent); top: -200px; right: -200px; }
+.orb-2 { width: 500px; height: 500px; background: #1d4ed8; bottom: 20%; left: -150px; }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.theme-toggle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  font-size: 1rem;
+}
+
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+.nav-cta {
+  padding: 0.5rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.nav-cta:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,130,246,0.35); }
+
+/* ===== SECTIONS ===== */
+section {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+  gap: 5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.hero-text { flex: 1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.hero-name .accent-line {
+  display: block;
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(59,130,246,0.4); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.hero-image { flex-shrink: 0; }
+
+.avatar-wrap {
+  position: relative;
+  width: 260px; height: 260px;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, var(--accent), transparent 60%) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.avatar-wrap img {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg2);
+  display: block;
+}
+
+.avatar-initials {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 5rem; font-weight: 800;
+  color: #fff;
+}
+
+.avatar-card {
+  position: absolute;
+  bottom: -20px; right: -24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(20px);
+  font-size: 0.8rem;
+}
+
+.avatar-card .label { color: var(--text-muted); font-size: 0.7rem; }
+.avatar-card .value { color: var(--text); font-weight: 600; font-family: var(--font-display); }
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stat-item {
+  background: var(--bg2);
+  padding: 1.75rem 2rem;
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.stat-item:hover { background: var(--bg3); }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+
+/* ===== SECTION HEADERS ===== */
+.section-wrap { padding: 5rem 0; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.section-header { margin-bottom: 3rem; }
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 1rem;
+  font-weight: 300;
+  font-size: 0.975rem;
+}
+
+.about-text p strong { color: var(--text); font-weight: 500; }
+
+.about-links {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.about-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+.about-link:hover { color: var(--accent); }
+
+.about-link .icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.about-link:hover .icon { background: var(--accent-soft); border-color: rgba(59,130,246,0.3); }
+
+.about-certs { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.cert-card {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+
+.cert-card:hover { border-color: rgba(59,130,246,0.3); transform: translateX(4px); }
+
+.cert-icon {
+  width: 40px; height: 40px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.cert-info { flex: 1; }
+.cert-name { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+.cert-issuer { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+.cert-year { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.skill-group {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+
+.skill-group:hover { border-color: rgba(59,130,246,0.25); transform: translateY(-3px); box-shadow: 0 12px 40px var(--accent-glow); }
+
+.skill-group-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.skill-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+
+.skill-tag {
+  padding: 0.3rem 0.75rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  transition: all var(--transition);
+}
+
+.skill-tag:hover { color: var(--accent); border-color: rgba(59,130,246,0.4); background: var(--accent-soft); }
+
+/* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.project-card:hover { border-color: rgba(59,130,246,0.25); transform: translateY(-4px); box-shadow: 0 16px 48px var(--accent-glow); }
+.project-card:hover::before { opacity: 1; }
+
+.project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+
+.project-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(59,130,246,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.project-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color var(--transition);
+  padding: 0.25rem;
+}
+
+.project-link:hover { color: var(--accent); }
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+  flex: 1;
+}
+
+.project-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: auto; }
+
+.project-lang {
+  display: flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 0.25rem 0.65rem;
+  background: var(--bg2);
+  border-radius: 100px;
+  border: 1px solid var(--border);
+}
+
+.lang-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ===== EDUCATION ===== */
+.edu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  transition: all var(--transition);
+}
+
+.edu-card:hover { border-color: rgba(59,130,246,0.3); box-shadow: 0 12px 40px var(--accent-glow); }
+
+.edu-logo {
+  width: 72px; height: 72px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.edu-school { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+
+.edu-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+.edu-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(59,130,246,0.2); }
+.badge-green { background: rgba(34,197,94,0.08); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+
+/* ===== CONTACT ===== */
+.contact-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 4rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-wrap::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.contact-wrap .section-title { margin-bottom: 0.75rem; }
+.contact-wrap .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+
+.contact-links {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+
+.contact-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.contact-link:hover { color: var(--accent); border-color: rgba(59,130,246,0.4); background: var(--accent-soft); transform: translateY(-2px); }
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== MOBILE NAV ===== */
+.hamburger {
+  display: none;
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-cta { display: none; }
+
+  #hero { flex-direction: column-reverse; gap: 2.5rem; padding-top: 100px; min-height: unset; padding-bottom: 3rem; }
+  .hero-text { text-align: center; }
+  .hero-desc { margin: 0 auto 2rem; }
+  .hero-actions { justify-content: center; }
+  .avatar-wrap { width: 180px; height: 180px; margin: 0 auto; }
+  .avatar-wrap img, .avatar-initials { width: 180px; height: 180px; }
+  .avatar-card { display: none; }
+
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+
+  .about-grid { grid-template-columns: 1fr; }
+
+  .edu-card { flex-direction: column; text-align: center; }
+  .edu-meta { justify-content: center; }
+
+  .contact-wrap { padding: 2.5rem 1.5rem; }
+  .contact-links { flex-direction: column; align-items: center; }
+}
+
+/* ===== MOBILE NAV MENU ===== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--bg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.mobile-menu a:hover { color: var(--accent); }
+
+.mobile-close {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  width: 44px; height: 44px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<!-- ORBS -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">Sasank<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <a class="nav-cta" href="mailto:shashanksurya24@gmail.com">Hire Me →</a>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text reveal">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      Open to Work · Immediate Joiner
+    </div>
+    <h1 class="hero-name">
+      Sasank Surya
+      <span class="accent-line">Thota</span>
+    </h1>
+    <p class="hero-title">Data Analyst & Business Analyst</p>
+    <p class="hero-desc">
+      Computer Science graduate passionate about transforming raw data into actionable insights. Specializing in Python, SQL, Power BI, and Machine Learning to drive data-driven decisions.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#projects">View My Work →</a>
+      <a class="btn-secondary" href="mailto:shashanksurya24@gmail.com">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-image reveal" style="transition-delay:0.15s">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img src="https://avatars.githubusercontent.com/u/121658220?v=4" alt="Sasank Surya Thota" onerror="this.style.display='none';document.querySelector('.avatar-initials').style.display='flex'"/>
+      <div class="avatar-initials" style="display:none">SS</div>
+      <div class="avatar-card">
+        <div class="label">Based in</div>
+        <div class="value">Hyderabad, IN 📍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10K+</div>
+      <div class="stat-label">Records Analyzed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8.6</div>
+      <div class="stat-label">CGPA Achieved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Who I Am</div>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a <strong>2025 Computer Science & Business Systems graduate</strong> from SRM Institute of Science and Technology, Hyderabad, with a strong academic record (CGPA: 8.6) and a deep passion for data analytics and machine learning.
+        </p>
+        <p>
+          My experience spans <strong>Python, SQL, Power BI, and machine learning</strong> — from cleaning and validating large datasets (10,000+ records) to building interactive dashboards that surface real business insights. I've worked on projects ranging from NLP sentiment models to web scraping pipelines and SQL-based inventory systems.
+        </p>
+        <p>
+          I'm actively self-studying advanced ML and data science, building my portfolio, and seeking <strong>entry-level Data Analyst or Business Analyst</strong> roles. I'm an immediate joiner, open to relocation across India.
+        </p>
+        <div class="about-links">
+          <a class="about-link" href="mailto:shashanksurya24@gmail.com">
+            <span class="icon">✉️</span>shashanksurya24@gmail.com
+          </a>
+          <a class="about-link" href="https://www.linkedin.com/in/thota-shashank-surya-9bab80260/" target="_blank">
+            <span class="icon">💼</span>linkedin.com/in/thota-shashank-surya
+          </a>
+          <a class="about-link" href="https://github.com/Sasanksurya" target="_blank">
+            <span class="icon">🐙</span>github.com/Sasanksurya
+          </a>
+          <a class="about-link" href="#">
+            <span class="icon">📍</span>Hyderabad, Telangana, India
+          </a>
+        </div>
+      </div>
+
+      <div class="about-certs reveal" style="transition-delay:0.1s">
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;letter-spacing:-0.01em;">Certifications</h3>
+        <div class="cert-card">
+          <div class="cert-icon">🤖</div>
+          <div class="cert-info">
+            <div class="cert-name">Machine Learning</div>
+            <div class="cert-issuer">Simplilearn</div>
+          </div>
+          <div class="cert-year">2023</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🐍</div>
+          <div class="cert-info">
+            <div class="cert-name">Python Programming</div>
+            <div class="cert-issuer">Udemy</div>
+          </div>
+          <div class="cert-year">2023</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📊</div>
+          <div class="cert-info">
+            <div class="cert-name">Business Analysis</div>
+            <div class="cert-issuer">Simplilearn</div>
+          </div>
+          <div class="cert-year">2023</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🌐</div>
+          <div class="cert-info">
+            <div class="cert-name">HTML Certification</div>
+            <div class="cert-issuer">SRM Axis Intellects</div>
+          </div>
+          <div class="cert-year">2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Technical Stack</div>
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-sub">A curated set of languages, libraries, and platforms I work with to build data pipelines and analytics solutions.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.05s">
+        <div class="skill-group-title">Data & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Exploratory Data Analysis</span>
+          <span class="skill-tag">Data Cleaning</span>
+          <span class="skill-tag">Data Validation</span>
+          <span class="skill-tag">ETL Pipelines</span>
+          <span class="skill-tag">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.1s">
+        <div class="skill-group-title">Libraries & Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">BeautifulSoup</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.15s">
+        <div class="skill-group-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL Joins</span>
+          <span class="skill-tag">Subqueries</span>
+          <span class="skill-tag">Aggregations</span>
+          <span class="skill-tag">Normalization</span>
+          <span class="skill-tag">Data Modeling</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.2s">
+        <div class="skill-group-title">Visualization & BI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">DAX</span>
+          <span class="skill-tag">Power Query</span>
+          <span class="skill-tag">Excel (Pivot, VLOOKUP)</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.25s">
+        <div class="skill-group-title">Machine Learning & NLP</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Logistic Regression</span>
+          <span class="skill-tag">Sentiment Analysis</span>
+          <span class="skill-tag">Natural Language Processing</span>
+          <span class="skill-tag">Web Scraping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Real-world data projects spanning NLP, SQL, Power BI, EDA, and web scraping — all publicly available on GitHub.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🐦</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/twitter-sentiment-analysis-nlp" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">Twitter Sentiment Analysis (NLP)</div>
+        <div class="project-desc">End-to-end sentiment analysis of 10,000+ tweets from Indian Election data using NLP techniques. Built logistic regression model for sentiment classification with improved prediction accuracy.</div>
+        <div class="project-meta">
+          <span class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="project-lang">NLP</span>
+          <span class="project-lang">Scikit-learn</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.05s">
+        <div class="project-header">
+          <div class="project-icon">🍔</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/Fast-Food-Sales-EDA" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">Fast Food Sales EDA</div>
+        <div class="project-desc">Exploratory Data Analysis of 10,000+ fast food sales records to uncover customer purchasing behavior, item popularity, transaction patterns, and sales trends using Python.</div>
+        <div class="project-meta">
+          <span class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Jupyter Notebook</span>
+          <span class="project-lang">Pandas</span>
+          <span class="project-lang">Matplotlib</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-header">
+          <div class="project-icon">🛒</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/SQL_Grocery_Store_Analysis" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">SQL Grocery Store Analysis</div>
+        <div class="project-desc">SQL-based Grocery Store Management database with analytical queries to analyze sales, customers, products, suppliers, and employee performance using joins, subqueries, and aggregations.</div>
+        <div class="project-meta">
+          <span class="project-lang"><span class="lang-dot" style="background:#e38c00"></span>SQL</span>
+          <span class="project-lang">Database Design</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.15s">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/Power-BI_Sales_Analysis_Dashboard" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">Power BI Sales Dashboard</div>
+        <div class="project-desc">Interactive Power BI dashboard for analyzing 10,000+ movie records — revenue trends, performance metrics, and business KPIs using DAX measures and Power Query transformations.</div>
+        <div class="project-meta">
+          <span class="project-lang"><span class="lang-dot" style="background:#f2c811"></span>Power BI</span>
+          <span class="project-lang">DAX</span>
+          <span class="project-lang">Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-header">
+          <div class="project-icon">✈️</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/india-tour-packages-web-scraping-analysis" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">India Tour Packages Web Scraping</div>
+        <div class="project-desc">Scraped and processed 5,000+ tour package records using Python and BeautifulSoup. Performed data cleaning, validation, and preprocessing to generate insights for decision-making.</div>
+        <div class="project-meta">
+          <span class="project-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="project-lang">BeautifulSoup</span>
+          <span class="project-lang">Pandas</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="transition-delay:0.25s">
+        <div class="project-header">
+          <div class="project-icon">🔗</div>
+          <a class="project-link" href="https://github.com/Sasanksurya/Secure-IoV-Authentication-using-Blockchain-and-BFT" target="_blank" title="View on GitHub">↗</a>
+        </div>
+        <div class="project-name">Secure IoV Authentication (Research)</div>
+        <div class="project-desc">Research publication: Decentralized authentication system for Internet of Vehicles using Blockchain and Byzantine Fault Tolerance (BFT). Prevents spoofing and data tampering without central authority.</div>
+        <div class="project-meta">
+          <span class="project-lang">Blockchain</span>
+          <span class="project-lang">BFT</span>
+          <span class="project-lang">Research Paper</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-tag">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-logo">SRM</div>
+      <div>
+        <div class="edu-degree">B.Tech — Computer Science & Business Systems</div>
+        <div class="edu-school">SRM Institute of Science and Technology, Kattankulathur</div>
+        <div class="edu-meta">
+          <span class="edu-badge badge-blue">Class of 2025</span>
+          <span class="edu-badge badge-green">CGPA: 8.6 / 10</span>
+          <span class="edu-badge" style="background:var(--bg2);color:var(--text-muted);border:1px solid var(--border)">📍 Chennai, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-wrap reveal">
+      <div class="section-tag" style="display:block;margin-bottom:0.75rem">Let's Connect</div>
+      <h2 class="section-title">Open to Opportunities</h2>
+      <p class="section-sub">I'm actively looking for Data Analyst / Business Analyst roles across India. Whether you have a position, a project, or just want to connect — reach out!</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:shashanksurya24@gmail.com">
+          ✉️ shashanksurya24@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/thota-shashank-surya-9bab80260/" target="_blank">
+          💼 LinkedIn
+        </a>
+        <a class="contact-link" href="https://github.com/Sasanksurya" target="_blank">
+          🐙 GitHub
+        </a>
+        <a class="contact-link" href="tel:+916300330998">
+          📱 +91 6300330998
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Sasank Surya Thota · Hyderabad, Telangana · Built with ♥</p>
+</footer>
+
+<script>
+// ===== THEME TOGGLE =====
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  toggle.textContent = t === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('theme', t);
+}
+
+toggle.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+const saved = localStorage.getItem('theme');
+if (saved) setTheme(saved);
+
+// ===== MOBILE MENU =====
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+
+document.getElementById('mobileClose').addEventListener('click', closeMobile);
+
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

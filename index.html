@@ -176,7 +176,15 @@ const go=()=>{
   if(vis){at('a',S[s.i],3);at('b',S[s.i+1],3);at('r',rb,1);gl.uniform4fv(u.A,bx(s.r[s.i],s.i));gl.uniform4fv(u.B,bx(s.r[s.i+1],s.i+1));gl.uniform3fv(u.ca,col[s.i]);gl.uniform3fv(u.cb,col[s.i+1]);gl.uniform2f(u.sp,spin[s.i],spin[s.i+1]);gl.uniform2f(u.res,w*D,h*D);gl.uniform2f(u.m,mx,my);gl.uniform2f(u.mp,px,py);gl.uniform1f(u.p,s.p);gl.uniform1f(u.t,still?0:T/1000);gl.uniform1f(u.sz,D);gl.drawArrays(gl.POINTS,0,N)}
   if(!still)requestAnimationFrame(frame)};
  document.body.classList.add('gl');if(still)addEventListener('scroll',()=>frame(0),{passive:true});frame(0)};
-const plain=()=>{document.body.classList.remove('gl');const f=()=>paint(state());addEventListener('scroll',f,{passive:true});f()};
+const plain=()=>{document.body.classList.remove('gl');
+ const nd=[];for(let i=0;i<46;i++){const y=1-2*(i+.5)/46,q=Math.sqrt(1-y*y),g=i*2.39996;nd.push([120+Math.cos(g)*q*108,120+y*108,Math.sin(g)*q])}
+ let ln='';nd.forEach((p,i)=>nd.forEach((o,j)=>{if(j>i&&Math.hypot(p[0]-o[0],p[1]-o[1],(p[2]-o[2])*108)<66)ln+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${o[0].toFixed(1)} ${o[1].toFixed(1)}`}));
+ const pic=[`<g stroke="#ffc42e" fill="#ffc42e"><path d="${ln}" opacity=".55"/><circle cx="120" cy="120" r="30" opacity=".8"/>${nd.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(4+p[2]*1.8).toFixed(1)}" opacity="${(.7+p[2]*.3).toFixed(2)}"/>`).join('')}</g>`,
+ '<g fill="none" stroke="#0c0c0e" stroke-width="25"><path d="M44 28H192M44 78H192M46 28H96a50 50 0 0 1 0 100H46M68 124L160 230"/></g>',
+ '<path fill="#fff" d="M120 8Q165 42 216 44Q220 180 120 234Q20 180 24 44Q75 42 120 8Z"/><path fill="none" stroke="#6243f5" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M77 120L110 154L165 86"/>',
+ '<path fill="#ffc42e" d="M46 24H194a40 40 0 0 1 40 40V136a40 40 0 0 1-40 40H124L56 228V176H46A40 40 0 0 1 6 136V64A40 40 0 0 1 46 24Z"/><g fill="#0c0c0e"><circle cx="70" cy="100" r="15"/><circle cx="120" cy="100" r="15"/><circle cx="170" cy="100" r="15"/></g>'];
+ boxes.forEach((b,i)=>b.innerHTML=`<svg viewBox="0 0 240 240" width="100%" height="86%" aria-hidden="true">${pic[i]}</svg>`);
+ const f=()=>paint(state());addEventListener('scroll',f,{passive:true});f()};
 try{if(!gl)throw Error('no webgl');go()}catch(e){console.warn(e);plain()}
 const links=$$('nav a'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});['work','skills','about','contact'].forEach(i=>io.observe(document.getElementById(i)));
 }
